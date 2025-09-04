@@ -2,5 +2,39 @@
 name = "candle-benchmarks"
 version = "0.1.0"
 edition = "2024"
+authors = ["Jesse Glass <dr.jesse.glass@gmail.com>"]
+description = "Performance benchmarking and analysis tools for Candle inference - compare models, backends, and optimizations"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/DrJesseGlass/candle-benchmark"
+keywords = ["candle", "benchmark", "ml", "inference", "performance"]
+categories = ["science", "development-tools::profiling"]
 
 [dependencies]
+anyhow = "1.0"
+clap = { version = "4.4", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+tabled = "0.15"  # For nice table output
+plotters = { version = "0.3", optional = true }  # For graphs
+chrono = { version = "0.4", features = ["serde"] }
+async-trait = "0.1"
+
+# Candle dependencies for direct integration
+candle-core = "0.9"
+candle-nn = "0.9"
+candle-transformers = "0.9"
+candle-examples = "0.9"
+tokenizers = "0.19"
+hf-hub = "0.3"
+
+[dev-dependencies]
+tempfile = "3.8"
+
+[features]
+default = []
+plotting = ["plotters"]
+
+[[bin]]
+name = "candle-bench"
+path = "src/bin/run_benchmarks.rs"
